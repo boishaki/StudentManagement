@@ -2,92 +2,188 @@
 <html lang="en">
   <head>
     <title>University Management System</title>
-    <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
     
+    <!-- FontAwesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
     <style>
-      /* Banner Image Styling */
-      .banner {
-        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
-                    url('https://images.unsplash.com/photo-1523050854058-8df90110c9d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
-        background-size: cover;
-        height: 400px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      /* Sidebar styling */
+      .sidebar {
+        height: 100vh;
+        width: 220px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background-color: #19044aff;
+        padding-top: 20px;
+        box-shadow: 2px 0px 10px rgba(0,0,0,0.3);
+      }
+      .sidebar a {
+        padding: 12px 20px;
+        text-decoration: none;
+        font-size: 16px;
         color: white;
-        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        display: block;
+        transition: 0.3s;
+        border-radius: 8px;
+        margin: 4px 10px;
       }
-
-      /* Green Navbar */
-      .navbar-custom {
-        background-color: #28a745;
-      }
-
-      .navbar-custom .nav-link,
-      .navbar-custom .navbar-brand {
-        color: white;
-      }
-
-      .navbar-custom .nav-link:hover {
+      .sidebar a:hover {
+        background-color: #08043bff;
         color: #d4edda;
+      }
+      .sidebar .brand {
+        font-size: 20px;
+        font-weight: bold;
+        color: white;
+        text-align: center;
+        margin-bottom: 20px;
+        display: block;
+      }
+
+      /* Content area */
+      .content {
+        margin-left: 240px; /* sidebar width + spacing */
+        padding: 20px;
+      }
+
+      /* Banner Image */
+      .banner img {
+        width: 100%;
+        height: 460px;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Cards styling */
+      .card h3 {
+        font-size: 24px;
+        font-weight: bold;
+      }
+      .card p {
+        font-size: 14px;
       }
     </style>
   </head>
   <body>
-      <div class="container-fluid">
-        <nav class="navbar navbar-expand-lg navbar-custom">
-          <a class="navbar-brand" href="#">University Management</a>
-          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
-            <span class="navbar-toggler-icon"></span>
-          </button>
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <span class="brand">University Management</span>
+        <a href="{{ url('/dashboard') }}">Home</a>
+        <a href="{{ url('/student') }}">Student</a>
+        <a href="{{ url('/teacher') }}">Teacher</a>
+        <a href="{{ url('/course') }}">Course</a>
+        <a href="{{ url('/enrollment') }}">Enrollment</a>
+        <a href="{{ url('/result') }}">Result</a>
 
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mr-auto">
-              <li class="nav-item"><a class="nav-link" href="{{ url('/feature') }}">Home</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url('/student') }}">Student</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url('/teacher') }}">Teacher</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url('/course') }}">Courses</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url('/enrollment') }}">Enrollment</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url('/result') }}">Result</a></li>
-            </ul>
+        <!-- Contextual Search -->
+        @if(Request::is('student*'))
+        <form class="p-2" action="{{ route('student.search') }}" method="GET">
+          <input class="form-control mb-2" type="text" name="student_id" placeholder="Enter Student ID" required>
+          <button class="btn btn-light btn-sm btn-block" type="submit">Search</button>
+        </form>
+        @elseif(Request::is('teacher*'))
+        <form class="p-2" action="{{ route('teacher.search') }}" method="GET">
+          <input class="form-control mb-2" type="text" name="teacher_id" placeholder="Enter Teacher ID" required>
+          <button class="btn btn-light btn-sm btn-block" type="submit">Search</button>
+        </form>
+        @endif
 
-            <!-- Contextual Search -->
-            @if(Request::is('student*'))
-            <form class="form-inline my-2 my-lg-0" action="{{ route('student.search') }}" method="GET">
-                <input class="form-control mr-sm-2" type="text" name="student_id" placeholder="Enter Student ID" required>
-                <button class="btn btn-outline-light my-2 my-sm-0" type="submit">Search</button>
-            </form>
-            @elseif(Request::is('teacher*'))
-            <form class="form-inline my-2 my-lg-0" action="{{ route('teacher.search') }}" method="GET">
-                <input class="form-control mr-sm-2" type="text" name="teacher_id" placeholder="Enter Teacher ID" required>
-                <button class="btn btn-outline-light my-2 my-sm-0" type="submit">Search</button>
-            </form>
-            @endif
-
-            <button class="btn btn-outline-primary my-2 my-sm-0 ml-2" type="submit">Login</button>
-          </div>
-        </nav>
-
-        <!-- Banner Section -->
-        <div class="banner">
-          <h1>University System</h1>
-          <div class="container text-center">
-            <img src="{{ asset('images/image.png') }}" 
-                 alt="University Banner" 
-                 class="w-100 rounded shadow-lg"
-                 style="height:400px; object-fit:cover;">
-          </div>
-        </div>
-
-        @yield('content')
       </div>
 
-      <!-- Optional JavaScript -->
+      <!-- Main Content -->
+      <div class="content">
+        <!-- Banner Section -->
+        <div class="banner mb-3">
+          <img src="{{ asset('images/image5.jpg') }}" alt="University Banner">
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="row text-white">
+          <!-- Student Card -->
+          <div class="col-md-3 mb-3">
+            <div class="card bg-primary shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <i class="fas fa-user-graduate fa-2x mr-3"></i>
+                  <div>
+                    <h3 class="mb-0">{{ $students }}</h3>
+                    <p class="mb-0">Students</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teacher Card -->
+          <div class="col-md-3 mb-3">
+            <div class="card bg-success shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <i class="fas fa-chalkboard-teacher fa-2x mr-3"></i>
+                  <div>
+                    <h3 class="mb-0">{{ $teachers }}</h3>
+                    <p class="mb-0">Teachers</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Courses Card -->
+          <div class="col-md-3 mb-3">
+            <div class="card bg-warning shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <i class="fas fa-book fa-2x mr-3"></i>
+                  <div>
+                    <h3 class="mb-0">{{ $courses }}</h3>
+                    <p class="mb-0">Courses</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Enrollment Card -->
+          <div class="col-md-3 mb-3">
+            <div class="card bg-danger shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <i class="fas fa-clipboard-list fa-2x mr-3"></i>
+                  <div>
+                    <h3 class="mb-0">{{ $enrollments }}</h3>
+                    <p class="mb-0">Enrollments</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result Card -->
+          <div class="col-md-3 mb-3">
+            <div class="card bg-info shadow-sm rounded">
+              <div class="card-body">
+                <div class="d-flex align-items-center">
+                  <i class="fas fa-award fa-2x mr-3"></i>
+                  <div>
+                    <h3 class="mb-0">{{ $results }}</h3>
+                    <p class="mb-0">Results</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bootstrap JS -->
       <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
       <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
       <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>

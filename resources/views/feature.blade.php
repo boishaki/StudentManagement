@@ -8,7 +8,7 @@
                 <div class="card">
                     <img src="{{ asset('images/image2.jpg') }}" class="card-img-top" alt="Card 1">
                     <div class="card-body">
-                        <h5 class="card-title">Students</h5>
+                        <h5 class="card-title">Student</h5>
                         <p class="card-text">Manage all student information efficiently and with ease.</p>
                         <a href="#" class="btn btn-primary">Add Student</a>
                     </div>

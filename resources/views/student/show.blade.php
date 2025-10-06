@@ -14,7 +14,7 @@
                 <p><strong>Phone:</strong> {{ $student->phone ?? 'N/A' }}</p>
                 <p><strong>Course:</strong> {{ $student->course->name ?? 'N/A' }}</p>
                 <p><strong>Address:</strong> {{ $student->address ?? 'N/A' }}</p>
-                <!-- অন্য details চাইলে এখানে যোগ করুন -->
+                
             </div>
         </div>
     @else

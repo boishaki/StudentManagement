@@ -7,14 +7,13 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\ResultController;
+use App\Http\Controllers\DashboardController;
 
 // Public Route
 Route::get('dashboard/', function () {
     return view('dashboard');
 });
-Route::get('/feature', function () {
-    return view('feature');
-});
+
 
 
 // Protected CRUD Routes
@@ -24,5 +23,17 @@ Route::get('/feature', function () {
     Route::resource('course', CourseController::class);
     Route::resource('enrollment', EnrollmentController::class);
     Route::resource('result', ResultController::class);
-    Route::get('/student/search', [StudentController::class, 'search'])->name('student.search');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::post('/student/search',[StudentController::class, 'Search'])->name('student.search');
+    
+ 
+
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
