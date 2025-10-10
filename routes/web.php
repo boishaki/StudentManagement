@@ -5,39 +5,46 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnrollmentController;
-use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\ResultController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 
-// Public Route
-Route::get('dashboard/', function () {
-    return view('dashboard');
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+*/
+
+// Public Route (Landing Page)
+Route::get('/', function () {
+    return view('welcome');
 });
 
+// Authentication Routes
+Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
+Route::post('login', [AuthenticatedSessionController::class, 'store']);
+Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
+Route::get('register', [RegisteredUserController::class, 'create'])->name('register');
+Route::post('register', [RegisteredUserController::class, 'store']);
 
-// Protected CRUD Routes
+// Redirect /home to /dashboard
+Route::get('/home', function () {
+    return redirect()->route('dashboard');
+});
 
+// Protected Routes (All logged-in users)
+Route::middleware(['auth'])->group(function () {
+
+    // Dashboard accessible by all logged-in users
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Resources accessible by all logged-in users
     Route::resource('student', StudentController::class);
     Route::resource('teacher', TeacherController::class);
     Route::resource('course', CourseController::class);
     Route::resource('enrollment', EnrollmentController::class);
     Route::resource('result', ResultController::class);
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::post('/student/search',[StudentController::class, 'Search'])->name('student.search');
-    
- 
-
-
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+});
