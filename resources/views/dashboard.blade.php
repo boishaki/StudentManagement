@@ -75,12 +75,17 @@
       <!-- Sidebar -->
       <div class="sidebar">
         <span class="brand">University Management</span>
-        <a href="{{ url('/dashboard') }}">Home</a>
+        <a href="{{ route('dashboard') }}">Home</a>
         <a href="{{ url('/student') }}">Student</a>
         <a href="{{ url('/teacher') }}">Teacher</a>
         <a href="{{ url('/course') }}">Course</a>
         <a href="{{ url('/enrollment') }}">Enrollment</a>
         <a href="{{ url('/result') }}">Result</a>
+        <form method="POST" action="{{ route('logout') }}">
+    @csrf
+    <button type="submit">Logout</button>
+</form>
+
 
         <!-- Contextual Search -->
         @if(Request::is('student*'))
@@ -180,6 +185,8 @@
               </div>
             </div>
           </div>
+          
+
         </div>
       </div>
 

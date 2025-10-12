@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('student_id')->constrained('students')->onDelete('cascade');
             $table->foreignId('course_id')->constrained('courses')->onDelete('cascade');
+            $table->enum('type', ['Regular', 'Retake', 'Recourse'])->default('Regular');
             $table->date('enrollment_date');
             $table->timestamps();
         });

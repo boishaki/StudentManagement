@@ -26,13 +26,15 @@ Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('lo
 Route::post('login', [AuthenticatedSessionController::class, 'store']);
 Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
+
 Route::get('register', [RegisteredUserController::class, 'create'])->name('register');
 Route::post('register', [RegisteredUserController::class, 'store']);
 
 // Redirect /home to /dashboard
-Route::get('/home', function () {
+Route::get('/', function() {
     return redirect()->route('dashboard');
 });
+
 
 // Protected Routes (All logged-in users)
 Route::middleware(['auth'])->group(function () {
@@ -40,7 +42,7 @@ Route::middleware(['auth'])->group(function () {
     // Dashboard accessible by all logged-in users
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Resources accessible by all logged-in users
+
     Route::resource('student', StudentController::class);
     Route::resource('teacher', TeacherController::class);
     Route::resource('course', CourseController::class);

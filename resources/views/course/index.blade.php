@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Courses List</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css">
-</head>
-<body>
+@extends('layout')
+
+@section('content')
 <div class="container mt-5">
     <h2>Courses</h2>
     <a href="{{ route('course.create') }}" class="btn btn-primary mb-3">Add New Course</a>
@@ -49,5 +45,4 @@
         </tbody>
     </table>
 </div>
-</body>
-</html>
+@endsection

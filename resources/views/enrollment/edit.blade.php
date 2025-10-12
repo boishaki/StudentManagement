@@ -42,6 +42,16 @@
         </select>
     </div>
 
+    <!-- ✅ New Type Dropdown -->
+    <div class="form-group mb-3">
+        <label for="type">Type</label>
+        <select name="type" id="type" class="form-select" required>
+            <option value="Regular" {{ old('type', $enrollment->type) == 'Regular' ? 'selected' : '' }}>Regular</option>
+            <option value="Recourse" {{ old('type', $enrollment->type) == 'Recourse' ? 'selected' : '' }}>Recourse</option>
+            <option value="Retake" {{ old('type', $enrollment->type) == 'Retake' ? 'selected' : '' }}>Retake</option>
+        </select>
+    </div>
+
     <div class="form-group mb-3">
         <label for="enrollment_date">Enrollment Date</label>
         <input type="date" name="enrollment_date" id="enrollment_date" class="form-control" value="{{ old('enrollment_date', $enrollment->enrollment_date) }}" required>

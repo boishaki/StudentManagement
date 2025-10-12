@@ -11,19 +11,23 @@ class EnrollmentController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Enrollment::with(['student', 'course']);
+        $students = Student::all();
+        $courses = Course::all();
 
+        $query = Enrollment::query();
+
+        // Filter by student, course, and type
         if ($request->filled('student_id')) {
             $query->where('student_id', $request->student_id);
         }
-
         if ($request->filled('course_id')) {
             $query->where('course_id', $request->course_id);
         }
+        if ($request->filled('type')) {
+            $query->where('type', $request->type);
+        }
 
-        $enrollments = $query->get();
-        $students = Student::all();
-        $courses = Course::all();
+        $enrollments = $query->with(['student', 'course'])->get();
 
         return view('enrollment.index', compact('enrollments', 'students', 'courses'));
     }
@@ -40,11 +44,13 @@ class EnrollmentController extends Controller
         $request->validate([
             'student_id' => 'required|exists:students,id',
             'course_id' => 'required|exists:courses,id',
+            'type' => 'required|in:Regular,Recourse,Retake',
             'enrollment_date' => 'required|date',
         ]);
 
         Enrollment::create($request->all());
-        return redirect()->route('enrollment.index')->with('success', 'Enrollment created successfully.');
+
+        return redirect()->route('enrollment.index')->with('success', 'Enrollment added successfully!');
     }
 
     public function edit(Enrollment $enrollment)
@@ -59,16 +65,18 @@ class EnrollmentController extends Controller
         $request->validate([
             'student_id' => 'required|exists:students,id',
             'course_id' => 'required|exists:courses,id',
+            'type' => 'required|in:Regular,Recourse,Retake',
             'enrollment_date' => 'required|date',
         ]);
 
         $enrollment->update($request->all());
-        return redirect()->route('enrollment.index')->with('success', 'Enrollment updated successfully.');
+
+        return redirect()->route('enrollment.index')->with('success', 'Enrollment updated successfully!');
     }
 
     public function destroy(Enrollment $enrollment)
     {
         $enrollment->delete();
-        return redirect()->route('enrollment.index')->with('success', 'Enrollment deleted successfully.');
+        return redirect()->route('enrollment.index')->with('success', 'Enrollment deleted successfully!');
     }
 }
